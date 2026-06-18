@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MORI SERUM | 毛穴の黒ずみ集中美容液</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --dk:   #142013;
+      --mid:  #1e3a18;
+      --grn:  #2d5626;
+      --moss: #4a7a3a;
+      --sage: #7aaa66;
+      --mist: #aaccA0;
+      --fog:  #d4e8cc;
+      --cream:#f5f0e6;
+      --off:  #fafdf7;
+      --gold: #c8a84b;
+      --gold2:#a88830;
+      --goldl:#e8d080;
+      --text: #141f12;
+      --tmid: #3a5530;
+      --tlt:  #6a8a5a;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family:'Noto Sans JP',sans-serif; color:var(--text); background:var(--off); overflow-x:hidden; }
+
+    /* ===== NAV ===== */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:200;
+      padding:22px 56px;
+      display:flex; align-items:center; justify-content:space-between;
+      transition: background 0.5s, box-shadow 0.5s;
+    }
+    nav.scrolled {
+      background:rgba(20,32,19,0.92);
+      backdrop-filter:blur(16px);
+      box-shadow:0 1px 0 rgba(200,168,75,0.15);
+    }
+    .nav-logo {
+      font-family:'Cormorant Garamond',serif;
+      font-size:20px; font-weight:300;
+      color:#fff; letter-spacing:0.28em;
+    }
+    .nav-logo span { color:var(--gold); }
+    .nav-right { display:flex; align-items:center; gap:32px; }
+    .nav-link {
+      font-size:10px; letter-spacing:0.2em; color:rgba(255,255,255,0.55);
+      text-decoration:none; transition:color 0.2s;
+    }
+    .nav-link:hover { color:#fff; }
+    .nav-cta {
+      font-size:10px; letter-spacing:0.22em; color:var(--gold);
+      text-decoration:none; border:1px solid rgba(200,168,75,0.5);
+      padding:10px 24px; transition:all 0.3s;
+    }
+    .nav-cta:hover { background:var(--gold); color:var(--dk); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height:100vh;
+      position:relative; overflow:hidden;
+      display:flex; align-items:center;
+    }
+
+    /* Real photo background */
+    .hero-bg {
+      position:absolute; inset:0; z-index:0;
+      background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1920&q=80');
+      background-size:cover; background-position:center;
+    }
+    .hero-bg::after {
+      content:'';
+      position:absolute; inset:0;
+      background: linear-gradient(
+        105deg,
+        rgba(10,18,10,0.88) 0%,
+        rgba(14,24,13,0.78) 35%,
+        rgba(20,32,19,0.55) 65%,
+        rgba(14,24,13,0.70) 100%
+      );
+    }
+
+    /* Gold particle shimmer */
+    .hero-shimmer {
+      position:absolute; inset:0; z-index:1; pointer-events:none;
+      background: radial-gradient(ellipse at 60% 40%, rgba(200,168,75,0.06) 0%, transparent 60%);
+    }
+
+    .hero-inner {
+      position:relative; z-index:2;
+      max-width:1200px; width:100%; margin:0 auto;
+      padding:140px 56px 100px;
+      display:grid;
+      grid-template-columns:1fr 480px;
+      align-items:center;
+      gap:80px;
+    }
+
+    /* LEFT TEXT */
+    .hero-text {}
+
+    .hero-eyebrow {
+      display:flex; align-items:center; gap:16px; margin-bottom:36px;
+    }
+    .eyebrow-line { width:56px; height:1px; background:var(--gold); }
+    .eyebrow-txt {
+      font-size:10px; letter-spacing:0.38em; color:var(--gold);
+      text-transform:uppercase;
+    }
+
+    .hero-brand {
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(64px,8vw,100px);
+      font-weight:300; color:#fff;
+      line-height:0.92; letter-spacing:0.06em;
+      margin-bottom:12px;
+    }
+    .hero-brand em {
+      display:block; font-style:normal;
+      background: linear-gradient(135deg, var(--goldl) 0%, var(--gold) 50%, var(--gold2) 100%);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+
+    .hero-product-en {
+      font-size:10px; letter-spacing:0.38em;
+      color:rgba(255,255,255,0.28); margin-bottom:44px;
+    }
+
+    .hero-catch {
+      font-family:'Noto Serif JP',serif;
+      font-size:clamp(15px,1.8vw,20px);
+      font-weight:300; color:rgba(255,255,255,0.82);
+      line-height:2.2; margin-bottom:48px;
+    }
+    .hero-catch strong { color:#fff; font-weight:600; }
+
+    .hero-tags {
+      display:flex; flex-wrap:wrap; gap:10px; margin-bottom:52px;
+    }
+    .htag {
+      font-size:10px; letter-spacing:0.14em;
+      color:rgba(200,168,75,0.85);
+      border:1px solid rgba(200,168,75,0.3);
+      padding:7px 18px;
+    }
+
+    .btn-hero {
+      display:inline-flex; align-items:center; gap:16px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 100%);
+      color:var(--dk); text-decoration:none;
+      font-size:12px; font-weight:700; letter-spacing:0.2em;
+      padding:20px 52px;
+      box-shadow: 0 0 0 1px rgba(200,168,75,0.4), 0 12px 40px rgba(200,168,75,0.3);
+      transition:all 0.35s;
+      position:relative; overflow:hidden;
+    }
+    .btn-hero::before {
+      content:'';
+      position:absolute; inset:0;
+      background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent);
+      transition:opacity 0.3s;
+    }
+    .btn-hero:hover {
+      transform:translateY(-3px);
+      box-shadow:0 0 0 1px rgba(200,168,75,0.6), 0 20px 50px rgba(200,168,75,0.45);
+    }
+    .btn-hero .arr { transition:transform 0.3s; }
+    .btn-hero:hover .arr { transform:translateX(5px); }
+
+    /* BOTTLE — RIGHT COLUMN */
+    .hero-bottle-col {
+      display:flex; align-items:center; justify-content:center;
+      position:relative;
+    }
+
+    .bottle-stage {
+      position:relative; width:340px; height:480px;
+      display:flex; align-items:center; justify-content:center;
+    }
+
+    /* Glowing base */
+    .bottle-glow-outer {
+      position:absolute;
+      width:320px; height:320px;
+      background:radial-gradient(circle, rgba(200,168,75,0.18) 0%, rgba(74,122,58,0.12) 40%, transparent 70%);
+      border-radius:50%;
+      top:50%; left:50%; transform:translate(-50%,-50%);
+      animation:pulse 4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:0.7; transform:translate(-50%,-50%) scale(1); }
+      50%      { opacity:1;   transform:translate(-50%,-50%) scale(1.08); }
+    }
+
+    .bottle-glow-inner {
+      position:absolute;
+      width:160px; height:160px;
+      background:radial-gradient(circle, rgba(200,168,75,0.22) 0%, transparent 70%);
+      border-radius:50%;
+      top:50%; left:50%; transform:translate(-50%,-52%);
+    }
+
+    /* Reflection floor */
+    .bottle-reflection {
+      position:absolute; bottom:10px; left:50%; transform:translateX(-50%);
+      width:180px; height:30px;
+      background:radial-gradient(ellipse, rgba(200,168,75,0.25) 0%, transparent 70%);
+      border-radius:50%; filter:blur(8px);
+    }
+
+    .bottle-svg {
+      position:relative; z-index:2;
+      animation:floatY 7s ease-in-out infinite;
+      filter:drop-shadow(0 30px 60px rgba(0,0,0,0.7)) drop-shadow(0 0 40px rgba(200,168,75,0.15));
+    }
+    @keyframes floatY {
+      0%,100% { transform:translateY(0) rotateY(0deg); }
+      50%      { transform:translateY(-20px) rotateY(3deg); }
+    }
+
+    /* ===== SECTION BASE ===== */
+    section { position:relative; }
+    .s-label {
+      text-align:center; font-size:10px;
+      letter-spacing:0.38em; color:var(--moss);
+      font-weight:500; margin-bottom:14px; text-transform:uppercase;
+    }
+    .s-title {
+      text-align:center;
+      font-family:'Noto Serif JP',serif;
+      font-size:clamp(26px,3.5vw,40px);
+      font-weight:600; color:var(--dk);
+      line-height:1.5; margin-bottom:18px;
+    }
+    .s-desc {
+      text-align:center; font-size:14px;
+      color:var(--tlt); line-height:2;
+      max-width:480px; margin:0 auto 72px;
+    }
+    .s-wrap { max-width:1100px; margin:0 auto; position:relative; z-index:1; }
+
+    /* photo BG util */
+    .photo-bg {
+      position:absolute; inset:0; z-index:0;
+      background-size:cover; background-position:center;
+    }
+    .photo-overlay {
+      position:absolute; inset:0;
+    }
+
+    /* ===== CONCERN ===== */
+    .concern { padding:120px 48px; overflow:hidden; }
+    .concern .photo-bg {
+      background-image:url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1920&q=80');
+    }
+    .concern .photo-overlay {
+      background:linear-gradient(180deg, rgba(245,240,230,0.97) 0%, rgba(245,240,230,0.94) 100%);
+    }
+    .concern-grid {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:24px;
+    }
+    .concern-card {
+      background:rgba(255,255,255,0.92);
+      padding:40px 32px;
+      border-top:2px solid var(--sage);
+      box-shadow:0 4px 32px rgba(20,32,19,0.07);
+      backdrop-filter:blur(4px);
+    }
+    .concern-num {
+      font-family:'Cormorant Garamond',serif;
+      font-size:44px; font-weight:300;
+      color:var(--fog); line-height:1; margin-bottom:18px;
+    }
+    .concern-card p { font-size:14px; color:var(--text); line-height:1.95; font-weight:500; }
+    .concern-cta {
+      text-align:center; margin-top:64px;
+      font-family:'Noto Serif JP',serif;
+      font-size:22px; font-weight:600; color:var(--grn);
+    }
+    .concern-cta::before {
+      content:''; display:block; width:1px; height:64px;
+      background:linear-gradient(to bottom, transparent, var(--sage));
+      margin:0 auto 28px;
+    }
+
+    /* ===== INGREDIENT ===== */
+    .ingredient { padding:0; overflow:hidden; }
+
+    .ing-photo-row {
+      display:grid; grid-template-columns:1fr 1fr;
+      min-height:640px;
+    }
+    .ing-photo-side {
+      position:relative; overflow:hidden;
+    }
+    .ing-photo-side .photo-bg {
+      background-image:url('https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=960&q=80');
+      transition:transform 0.6s ease;
+    }
+    .ing-photo-side:hover .photo-bg { transform:scale(1.04); }
+    .ing-photo-side .photo-overlay {
+      background:linear-gradient(to right, transparent 50%, rgba(250,253,247,1) 100%);
+    }
+
+    .ing-text-side {
+      background:var(--off);
+      padding:80px 64px;
+      display:flex; flex-direction:column; justify-content:center;
+    }
+
+    .ing-list { list-style:none; }
+    .ing-item {
+      padding:32px 0;
+      border-bottom:1px solid var(--fog);
+    }
+    .ing-item:first-child { padding-top:0; }
+    .ing-item:last-child { border-bottom:none; }
+    .ing-no {
+      font-family:'Cormorant Garamond',serif;
+      font-size:11px; letter-spacing:0.3em; color:var(--tlt); margin-bottom:6px;
+    }
+    .ing-en {
+      font-family:'Cormorant Garamond',serif;
+      font-size:26px; font-weight:300; color:var(--grn);
+      line-height:1.2; margin-bottom:4px;
+    }
+    .ing-jp { font-size:11px; color:var(--tlt); letter-spacing:0.12em; margin-bottom:14px; }
+    .ing-bar { width:32px; height:1px; background:var(--gold); margin-bottom:14px; }
+    .ing-desc { font-size:13.5px; color:var(--tmid); line-height:1.95; }
+
+    /* ===== HOWTO ===== */
+    .howto { padding:120px 48px; overflow:hidden; }
+    .howto .photo-bg {
+      background-image:url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1920&q=80');
+    }
+    .howto .photo-overlay {
+      background:linear-gradient(180deg, rgba(14,24,13,0.88) 0%, rgba(20,32,19,0.85) 100%);
+    }
+    .howto .s-title { color:rgba(255,255,255,0.9); }
+    .howto .s-label { color:var(--sage); }
+    .howto .s-desc { color:rgba(170,204,160,0.65); }
+
+    .howto-row {
+      display:flex; max-width:1080px; margin:0 auto;
+      position:relative; z-index:1;
+    }
+    .howto-step {
+      flex:1; padding:48px 40px; text-align:center;
+      border-right:1px solid rgba(122,170,102,0.15);
+    }
+    .howto-step:last-child { border-right:none; }
+    .hs-num {
+      font-family:'Cormorant Garamond',serif;
+      font-size:64px; font-weight:300;
+      color:rgba(122,170,102,0.25); line-height:1; margin-bottom:20px;
+    }
+    .hs-icon { font-size:36px; margin-bottom:18px; }
+    .hs-title {
+      font-size:14px; font-weight:700;
+      color:rgba(255,255,255,0.85); letter-spacing:0.08em; margin-bottom:14px;
+    }
+    .hs-text { font-size:13px; color:rgba(170,204,160,0.75); line-height:1.95; }
+
+    /* ===== RESULT ===== */
+    .result { padding:120px 48px; overflow:hidden; }
+    .result .photo-bg {
+      background-image:url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1920&q=80');
+    }
+    .result .photo-overlay {
+      background:linear-gradient(180deg, rgba(245,240,230,0.96) 0%, rgba(245,240,230,0.93) 100%);
+    }
+
+    .stat-row {
+      display:flex; justify-content:center;
+      max-width:960px; margin:0 auto 80px;
+      border:1px solid rgba(212,232,204,0.6);
+      background:rgba(255,255,255,0.75); backdrop-filter:blur(4px);
+    }
+    .stat {
+      flex:1; text-align:center; padding:52px 24px;
+      border-right:1px solid var(--fog);
+    }
+    .stat:last-child { border-right:none; }
+    .stat-num {
+      font-family:'Cormorant Garamond',serif;
+      font-size:76px; font-weight:300;
+      color:var(--grn); line-height:1; margin-bottom:10px;
+    }
+    .stat-num sup { font-size:28px; }
+    .stat-num sub { font-size:24px; }
+    .stat-lbl { font-size:12px; color:var(--tlt); letter-spacing:0.1em; line-height:1.7; }
+    .stat-note { font-size:10px; color:var(--fog); margin-top:4px; }
+
+    .review-grid {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:20px; max-width:1080px; margin:0 auto;
+    }
+    .review {
+      background:rgba(255,255,255,0.85);
+      backdrop-filter:blur(4px);
+      padding:36px 30px;
+      border-bottom:2px solid var(--sage);
+      box-shadow:0 4px 24px rgba(20,32,19,0.06);
+    }
+    .r-stars { color:var(--gold); font-size:13px; letter-spacing:3px; margin-bottom:16px; }
+    .r-quote {
+      font-size:13.5px; color:var(--text);
+      line-height:1.95; margin-bottom:20px;
+    }
+    .r-quote::before { content:'\201C'; font-size:28px; color:var(--fog); line-height:0; vertical-align:-10px; margin-right:4px; }
+    .r-meta { font-size:11px; color:var(--tlt); letter-spacing:0.12em; }
+
+    /* ===== PRICING ===== */
+    .pricing { padding:120px 48px; overflow:hidden; }
+    .pricing .photo-bg {
+      background-image:url('https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1920&q=80');
+    }
+    .pricing .photo-overlay {
+      background:linear-gradient(180deg, rgba(250,253,247,0.97) 0%, rgba(250,253,247,0.95) 100%);
+    }
+
+    .plan-box {
+      max-width:720px; margin:0 auto;
+      background:#fff;
+      box-shadow:0 24px 80px rgba(20,32,19,0.12), 0 0 0 1px rgba(212,232,204,0.6);
+      position:relative; z-index:1;
+    }
+    .plan-head {
+      background:linear-gradient(135deg, var(--dk) 0%, #1e3a18 100%);
+      padding:44px 52px;
+      display:flex; align-items:center; justify-content:space-between;
+      border-bottom:1px solid rgba(200,168,75,0.2);
+    }
+    .plan-tag {
+      font-size:9px; letter-spacing:0.35em;
+      color:rgba(200,168,75,0.65); text-transform:uppercase; margin-bottom:8px;
+    }
+    .plan-name {
+      font-family:'Cormorant Garamond',serif;
+      font-size:30px; font-weight:300;
+      color:#fff; letter-spacing:0.1em;
+    }
+    .plan-badge {
+      background:linear-gradient(135deg, var(--gold), var(--gold2));
+      color:var(--dk); font-size:11px; font-weight:700;
+      padding:8px 20px; letter-spacing:0.1em;
+      box-shadow:0 4px 16px rgba(200,168,75,0.35);
+    }
+    .plan-price-row {
+      background:var(--off);
+      padding:40px 52px;
+      display:flex; align-items:baseline; gap:16px;
+      border-bottom:1px solid var(--fog);
+    }
+    .plan-price {
+      font-family:'Cormorant Garamond',serif;
+      font-size:76px; font-weight:300; color:var(--grn); line-height:1;
+    }
+    .plan-price sup { font-size:24px; }
+    .plan-price-sub { font-size:14px; color:var(--tlt); }
+    .plan-orig { font-size:13px; color:var(--tlt); text-decoration:line-through; }
+    .plan-body { padding:40px 52px; }
+    .plan-features { list-style:none; margin-bottom:40px; }
+    .plan-features li {
+      display:flex; align-items:flex-start; gap:14px;
+      font-size:14px; color:var(--tmid); line-height:1.7;
+      padding:15px 0; border-bottom:1px solid var(--fog);
+    }
+    .plan-features li:last-child { border-bottom:none; }
+    .fc { color:var(--moss); font-weight:700; flex-shrink:0; margin-top:2px; }
+
+    .btn-cta {
+      display:block; width:100%;
+      background:linear-gradient(135deg, var(--dk) 0%, #1e3a18 100%);
+      color:#fff; text-align:center; text-decoration:none;
+      font-size:13px; font-weight:700; letter-spacing:0.22em;
+      padding:22px; border:none; cursor:pointer;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,0.05);
+      transition:all 0.3s; position:relative; overflow:hidden;
+    }
+    .btn-cta::after {
+      content:'';
+      position:absolute; inset:0;
+      background:linear-gradient(135deg, rgba(200,168,75,0), rgba(200,168,75,0.1));
+      opacity:0; transition:opacity 0.3s;
+    }
+    .btn-cta:hover::after { opacity:1; }
+    .btn-cta:hover { transform:translateY(-1px); box-shadow:0 8px 24px rgba(20,32,19,0.25); }
+
+    .plan-note {
+      text-align:center; font-size:11px;
+      color:var(--tlt); margin-top:20px; line-height:1.9;
+    }
+
+    /* ===== FOOTER ===== */
+    footer { background:#0a120a; padding:80px 56px 48px; }
+    .footer-inner { max-width:1100px; margin:0 auto; display:flex; flex-direction:column; align-items:center; }
+    .footer-logo {
+      font-family:'Cormorant Garamond',serif;
+      font-size:34px; font-weight:300;
+      color:var(--sage); letter-spacing:0.22em; margin-bottom:6px;
+    }
+    .footer-logo span {
+      background:linear-gradient(135deg,var(--goldl),var(--gold));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+    .footer-tagline {
+      font-size:9px; letter-spacing:0.35em;
+      color:rgba(170,204,160,0.3); margin-bottom:52px; text-transform:uppercase;
+    }
+    .footer-rule { width:1px; height:48px; background:rgba(200,168,75,0.2); margin-bottom:40px; }
+    .footer-nav { display:flex; gap:40px; margin-bottom:48px; }
+    .footer-nav a {
+      font-size:11px; letter-spacing:0.12em;
+      color:rgba(170,204,160,0.35); text-decoration:none; transition:color 0.2s;
+    }
+    .footer-nav a:hover { color:rgba(170,204,160,0.7); }
+    .footer-copy { font-size:10px; color:rgba(255,255,255,0.12); }
+
+    /* ===== FADE IN ===== */
+    .fi { opacity:0; transform:translateY(30px); transition:opacity 0.85s ease, transform 0.85s ease; }
+    .fi.on { opacity:1; transform:none; }
+    .fi-d1 { transition-delay:0.1s; }
+    .fi-d2 { transition-delay:0.22s; }
+    .fi-d3 { transition-delay:0.34s; }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:960px){
+      .hero-inner { grid-template-columns:1fr; padding:120px 24px 60px; gap:0; }
+      .hero-bottle-col { order:-1; margin-bottom:32px; }
+      .bottle-stage { width:220px; height:320px; }
+      nav { padding:18px 24px; }
+      .nav-right .nav-link { display:none; }
+      .concern,.howto,.result,.pricing { padding:80px 24px; }
+      .concern-grid { grid-template-columns:1fr; max-width:400px; }
+      .ing-photo-row { grid-template-columns:1fr; }
+      .ing-photo-side { height:280px; }
+      .ing-photo-side .photo-overlay { background:linear-gradient(to bottom,transparent 50%,rgba(250,253,247,1) 100%); }
+      .ing-text-side { padding:48px 28px; }
+      .howto-row { flex-direction:column; }
+      .howto-step { border-right:none; border-bottom:1px solid rgba(122,170,102,0.15); }
+      .stat-row { flex-direction:column; }
+      .stat { border-right:none; border-bottom:1px solid var(--fog); }
+      .review-grid { grid-template-columns:1fr; max-width:400px; }
+      .plan-head,.plan-price-row,.plan-body { padding:28px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <span class="nav-logo">MORI <span>SERUM</span></span>
+  <div class="nav-right">
+    <a href="#concern" class="nav-link">ABOUT</a>
+    <a href="#ingredient" class="nav-link">INGREDIENT</a>
+    <a href="#result" class="nav-link">RESULT</a>
+    <a href="#pricing" class="nav-cta">定期購入をはじめる</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-shimmer"></div>
+
+  <div class="hero-inner">
+    <!-- TEXT -->
+    <div class="hero-text">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span class="eyebrow-txt">Botanical Pore Serum</span>
+      </div>
+      <h1 class="hero-brand">
+        MORI<em>SERUM</em>
+      </h1>
+      <p class="hero-product-en">Blackhead &amp; Pore Care — Natural Origin 97%</p>
+      <p class="hero-catch">
+        森が長い年月をかけて育んだ植物の力で、<br>
+        <strong>毛穴の黒ずみを、根本から変える。</strong>
+      </p>
+      <div class="hero-tags">
+        <span class="htag">自然由来97%</span>
+        <span class="htag">無添加・無着色</span>
+        <span class="htag">全肌タイプ対応</span>
+      </div>
+      <a href="#pricing" class="btn-hero">
+        定期購入をはじめる <span class="arr">→</span>
+      </a>
+    </div>
+
+    <!-- BOTTLE -->
+    <div class="hero-bottle-col">
+      <div class="bottle-stage">
+        <div class="bottle-glow-outer"></div>
+        <div class="bottle-glow-inner"></div>
+
+        <svg class="bottle-svg" width="260" height="420" viewBox="0 0 260 420" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Main bottle gradient -->
+            <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%"   stop-color="#0d1a0c"/>
+              <stop offset="20%"  stop-color="#1a3018"/>
+              <stop offset="45%"  stop-color="#254820"/>
+              <stop offset="65%"  stop-color="#1a3018"/>
+              <stop offset="85%"  stop-color="#0f1e0e"/>
+              <stop offset="100%" stop-color="#080f07"/>
+            </linearGradient>
+            <!-- Gold cap gradient -->
+            <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%"   stop-color="#e8d080"/>
+              <stop offset="30%"  stop-color="#c8a84b"/>
+              <stop offset="60%"  stop-color="#a88830"/>
+              <stop offset="100%" stop-color="#c8a84b"/>
+            </linearGradient>
+            <linearGradient id="capGradV" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%"   stop-color="#d4b860"/>
+              <stop offset="100%" stop-color="#8a6c20"/>
+            </linearGradient>
+            <!-- Glass shine -->
+            <linearGradient id="shineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%"   stop-color="rgba(255,255,255,0.18)"/>
+              <stop offset="50%"  stop-color="rgba(255,255,255,0.06)"/>
+              <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+            </linearGradient>
+            <!-- Label gold border -->
+            <linearGradient id="labelBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%"   stop-color="rgba(232,208,128,0.7)"/>
+              <stop offset="50%"  stop-color="rgba(200,168,75,0.3)"/>
+              <stop offset="100%" stop-color="rgba(232,208,128,0.6)"/>
+            </linearGradient>
+            <!-- Gold text gradient -->
+            <linearGradient id="goldText" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%"   stop-color="#e8d080"/>
+              <stop offset="50%"  stop-color="#c8a84b"/>
+              <stop offset="100%" stop-color="#e8d080"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- ===== CAP ===== -->
+          <!-- Cap base ring -->
+          <rect x="96" y="58" width="68" height="8" rx="3" fill="url(#capGrad)"/>
+          <!-- Cap body -->
+          <rect x="100" y="16" width="60" height="48" rx="8" fill="url(#capGradV)"/>
+          <!-- Cap top -->
+          <rect x="106" y="10" width="48" height="14" rx="5" fill="url(#capGrad)"/>
+          <!-- Cap shine -->
+          <rect x="108" y="13" width="16" height="36" rx="8" fill="rgba(255,255,255,0.18)"/>
+          <!-- Cap engraved line -->
+          <line x1="100" y1="38" x2="160" y2="38" stroke="rgba(0,0,0,0.25)" stroke-width="1"/>
+          <!-- Cap logo -->
+          <text x="130" y="35" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="rgba(20,32,19,0.7)" letter-spacing="3" font-weight="600">MORI</text>
+
+          <!-- ===== BOTTLE BODY ===== -->
+          <!-- Shadow under body -->
+          <ellipse cx="130" cy="408" rx="55" ry="8" fill="rgba(0,0,0,0.35)" filter="url(#glow)"/>
+
+          <!-- Main body -->
+          <rect x="58" y="62" width="144" height="336" rx="24" fill="url(#bodyGrad)"/>
+
+          <!-- Left edge highlight -->
+          <rect x="62" y="80" width="10" height="280" rx="5" fill="url(#shineGrad)" opacity="0.6"/>
+          <!-- Right edge dark -->
+          <rect x="194" y="80" width="6" height="280" rx="3" fill="rgba(0,0,0,0.3)"/>
+          <!-- Center subtle highlight -->
+          <rect x="110" y="70" width="8" height="300" rx="4" fill="rgba(255,255,255,0.04)"/>
+
+          <!-- ===== LABEL AREA ===== -->
+          <!-- Label background -->
+          <rect x="72" y="140" width="116" height="180" rx="6" fill="rgba(255,255,255,0.03)"/>
+          <!-- Label border (gold) -->
+          <rect x="72" y="140" width="116" height="180" rx="6" fill="none" stroke="url(#labelBorder)" stroke-width="0.8"/>
+          <!-- Inner label border -->
+          <rect x="78" y="146" width="104" height="168" rx="4" fill="none" stroke="rgba(200,168,75,0.15)" stroke-width="0.5"/>
+
+          <!-- Gold top rule -->
+          <line x1="88" y1="162" x2="172" y2="162" stroke="url(#goldText)" stroke-width="0.8" opacity="0.7"/>
+
+          <!-- Brand name -->
+          <text x="130" y="188" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="300" fill="url(#goldText)" letter-spacing="6">MORI</text>
+          <text x="130" y="208" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="300" fill="rgba(255,255,255,0.4)" letter-spacing="7">SERUM</text>
+
+          <!-- Gold mid rule -->
+          <line x1="88" y1="220" x2="172" y2="220" stroke="rgba(200,168,75,0.3)" stroke-width="0.5"/>
+
+          <!-- Leaf motif -->
+          <g fill="none" stroke="rgba(122,170,102,0.5)" stroke-width="0.8">
+            <ellipse cx="130" cy="252" rx="22" ry="9" transform="rotate(-38 130 252)"/>
+            <ellipse cx="130" cy="252" rx="22" ry="9" transform="rotate(38 130 252)"/>
+            <line x1="130" y1="243" x2="130" y2="261" stroke="rgba(122,170,102,0.3)" stroke-width="0.6"/>
+          </g>
+          <!-- Leaf glow -->
+          <ellipse cx="130" cy="252" rx="14" ry="6" fill="rgba(122,170,102,0.04)"/>
+
+          <!-- Bottom label text -->
+          <text x="130" y="295" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="rgba(255,255,255,0.2)" letter-spacing="3">BOTANICAL</text>
+          <text x="130" y="308" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="rgba(255,255,255,0.2)" letter-spacing="3">PORE CARE</text>
+
+          <!-- Gold bottom rule -->
+          <line x1="88" y1="316" x2="172" y2="316" stroke="url(#goldText)" stroke-width="0.8" opacity="0.6"/>
+
+          <!-- Volume -->
+          <text x="130" y="370" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="rgba(255,255,255,0.18)" letter-spacing="2">30 mL</text>
+
+          <!-- Bottom body curved highlight -->
+          <path d="M 70 370 Q 130 385 190 370" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+        </svg>
+
+        <div class="bottle-reflection"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONCERN ===== -->
+<section class="concern" id="concern">
+  <div class="photo-bg"></div>
+  <div class="photo-overlay"></div>
+  <div class="s-wrap">
+    <p class="s-label fi">Your Concern</p>
+    <h2 class="s-title fi fi-d1">こんなお悩みありませんか？</h2>
+    <div class="concern-grid">
+      <div class="concern-card fi fi-d1">
+        <p class="concern-num">01</p>
+        <p>毛穴の黒ずみが気になって、ファンデーションでも隠しきれない</p>
+      </div>
+      <div class="concern-card fi fi-d2">
+        <p class="concern-num">02</p>
+        <p>スキンケアをがんばっているのに、毛穴の開きが一向に改善しない</p>
+      </div>
+      <div class="concern-card fi fi-d3">
+        <p class="concern-num">03</p>
+        <p>オイリーなのに乾燥もする。毛穴が目立つ混合肌に長年悩んでいる</p>
+      </div>
+    </div>
+    <p class="concern-cta fi">そのお悩み、MORI SERUMが解決します</p>
+  </div>
+</section>
+
+<!-- ===== INGREDIENT ===== -->
+<section class="ingredient" id="ingredient">
+  <div class="ing-photo-row">
+    <div class="ing-photo-side">
+      <div class="photo-bg"></div>
+      <div class="photo-overlay"></div>
+    </div>
+    <div class="ing-text-side">
+      <p class="s-label fi" style="text-align:left;">Key Ingredients</p>
+      <h2 class="s-title fi fi-d1" style="text-align:left;margin-bottom:48px;">森の恵み、<br>3つの主成分</h2>
+      <ul class="ing-list">
+        <li class="ing-item fi fi-d1">
+          <p class="ing-no">INGREDIENT 01</p>
+          <p class="ing-en">Birch Extract</p>
+          <p class="ing-jp">白樺エキス</p>
+          <div class="ing-bar"></div>
+          <p class="ing-desc">北欧の白樺から採れる天然エキス。毛穴に詰まった角栓を優しくほぐし、透明感のある素肌へ。</p>
+        </li>
+        <li class="ing-item fi fi-d2">
+          <p class="ing-no">INGREDIENT 02</p>
+          <p class="ing-en">Green Tea Stem</p>
+          <p class="ing-jp">緑茶幹細胞エキス</p>
+          <div class="ing-bar"></div>
+          <p class="ing-desc">茶葉の幹細胞から抽出した希少なエキス。皮脂バランスを整え、黒ずみの根本にアプローチ。</p>
+        </li>
+        <li class="ing-item fi fi-d3">
+          <p class="ing-no">INGREDIENT 03</p>
+          <p class="ing-en">Cedar Bark Oil</p>
+          <p class="ing-jp">杉皮オイル</p>
+          <div class="ing-bar"></div>
+          <p class="ing-desc">国産杉の樹皮から抽出した植物性オイル。バリア機能をサポートし、なめらかな肌感触へ。</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOWTO ===== -->
+<section class="howto">
+  <div class="photo-bg"></div>
+  <div class="photo-overlay"></div>
+  <div class="s-wrap" style="position:relative;z-index:1;padding:0 48px;">
+    <p class="s-label fi">How To Use</p>
+    <h2 class="s-title fi fi-d1">シンプルな3ステップ</h2>
+    <p class="s-desc fi fi-d2">毎晩のスキンケアにプラスするだけ。特別な手順は必要ありません。</p>
+  </div>
+  <div class="howto-row">
+    <div class="howto-step fi fi-d1">
+      <p class="hs-num">01</p>
+      <div class="hs-icon">💧</div>
+      <p class="hs-title">洗顔後、化粧水</p>
+      <p class="hs-text">洗顔で毛穴を清潔にした後、化粧水で肌を整えます。</p>
+    </div>
+    <div class="howto-step fi fi-d2">
+      <p class="hs-num">02</p>
+      <div class="hs-icon">✋</div>
+      <p class="hs-title">2〜3プッシュ</p>
+      <p class="hs-text">適量を手のひらに取り、気になる毛穴に重ねるようになじませます。</p>
+    </div>
+    <div class="howto-step fi fi-d3">
+      <p class="hs-num">03</p>
+      <div class="hs-icon">🌙</div>
+      <p class="hs-title">就寝前に毎晩</p>
+      <p class="hs-text">夜のスキンケアに取り入れることで、睡眠中に成分が浸透します。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESULT ===== -->
+<section class="result" id="result">
+  <div class="photo-bg"></div>
+  <div class="photo-overlay"></div>
+  <div class="s-wrap">
+    <p class="s-label fi">Result</p>
+    <h2 class="s-title fi fi-d1">数字で見るMORI SERUM</h2>
+    <div class="stat-row fi">
+      <div class="stat">
+        <p class="stat-num">97<sup>%</sup></p>
+        <p class="stat-lbl">自然由来成分配合</p>
+      </div>
+      <div class="stat">
+        <p class="stat-num">89<sup>%</sup></p>
+        <p class="stat-lbl">毛穴の黒ずみが<br>改善したと実感</p>
+        <p class="stat-note">※使用4週間後のアンケート</p>
+      </div>
+      <div class="stat">
+        <p class="stat-num">4<sub>週間</sub></p>
+        <p class="stat-lbl">継続使用で<br>変化を実感</p>
+        <p class="stat-note">※個人差があります</p>
+      </div>
+    </div>
+    <div class="review-grid">
+      <div class="review fi fi-d1">
+        <p class="r-stars">★★★★★</p>
+        <p class="r-quote">長年悩んでいた鼻の黒ずみが、1ヶ月でかなり目立たなくなりました。香りも自然でリラックスできます。</p>
+        <p class="r-meta">30歳・会社員</p>
+      </div>
+      <div class="review fi fi-d2">
+        <p class="r-stars">★★★★★</p>
+        <p class="r-quote">ベタつかずにしっかり保湿してくれるのが嬉しい。朝起きたときの毛穴の開き具合が変わってきました。</p>
+        <p class="r-meta">27歳・フリーランス</p>
+      </div>
+      <div class="review fi fi-d3">
+        <p class="r-stars">★★★★☆</p>
+        <p class="r-quote">合成成分が心配でなかなか試せなかったけど、自然由来と知って購入。肌荒れもなく続けられています。</p>
+        <p class="r-meta">33歳・主婦</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="pricing" id="pricing">
+  <div class="photo-bg"></div>
+  <div class="photo-overlay"></div>
+  <div class="s-wrap">
+    <p class="s-label fi">Subscription</p>
+    <h2 class="s-title fi fi-d1">定期購入プラン</h2>
+    <p class="s-desc fi fi-d2">続けることで、素肌は変わっていきます。お得な定期購入で、無理なく続けましょう。</p>
+    <div class="plan-box fi">
+      <div class="plan-head">
+        <div>
+          <p class="plan-tag">Subscription Plan</p>
+          <p class="plan-name">定期購入プラン</p>
+        </div>
+        <div class="plan-badge">初回33% OFF</div>
+      </div>
+      <div class="plan-price-row">
+        <p class="plan-price"><sup>¥</sup>3,980</p>
+        <div>
+          <p class="plan-price-sub">/ 月（税込）</p>
+          <p class="plan-orig">通常価格 ¥5,980</p>
+        </div>
+      </div>
+      <div class="plan-body">
+        <ul class="plan-features">
+          <li><span class="fc">✓</span>初回33%OFF・2回目以降も20%OFF</li>
+          <li><span class="fc">✓</span>MORI SERUM 30mL × 1本 毎月お届け</li>
+          <li><span class="fc">✓</span>送料無料</li>
+          <li><span class="fc">✓</span>いつでも休止・解約OK（次回お届け7日前まで）</li>
+          <li><span class="fc">✓</span>定期会員限定コンテンツへのアクセス</li>
+        </ul>
+        <a href="#" class="btn-cta">定期購入をはじめる</a>
+        <p class="plan-note">
+          ※ 初回お届けから60日間は解約できません。<br>
+          ※ クレジットカード・コンビニ払いに対応。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <p class="footer-logo">MORI <span>SERUM</span></p>
+    <p class="footer-tagline">Botanical Pore Serum — Natural Origin 97%</p>
+    <div class="footer-rule"></div>
+    <nav class="footer-nav">
+      <a href="#">特定商取引法に基づく表示</a>
+      <a href="#">プライバシーポリシー</a>
+      <a href="#">お問い合わせ</a>
+    </nav>
+    <p class="footer-copy">© 2024 MORI SERUM All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60));
+
+  // Fade in
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('on'); obs.unobserve(e.target); }});
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+    });
+  });
+</script>
+</body>
+</html>
